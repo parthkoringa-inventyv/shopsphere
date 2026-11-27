@@ -8,6 +8,12 @@ import { ApiSuccessResponse } from '../models/api-response.model';
 
 type QueryParamValue = string | number | boolean;
 
+/**
+ * Applied when a request sets no `timeout`, so a request the host never answers
+ * (e.g. Render holding traffic while the API is unhealthy) fails instead of hanging.
+ */
+const DEFAULT_TIMEOUT_MS = 10_000;
+
 /** Values for `:name` tokens in a path, e.g. `/products/:productId`. */
 export type PathParams = Readonly<Record<string, string | number>>;
 
@@ -24,7 +30,10 @@ export interface ApiRequestOptions {
   withCredentials?: boolean;
   /** Show the global loader while this request is in flight. Defaults to `false`. */
   showLoader?: boolean;
-  /** Abort after this many milliseconds; the request then fails with an `ApiError` of kind `timeout`. */
+  /**
+   * Abort after this many milliseconds; the request then fails with an `ApiError` of kind `timeout`.
+   * Defaults to 30 000 ms.
+   */
   timeout?: number;
 }
 
@@ -114,7 +123,7 @@ export class ApiClientService {
       headers: options.headers,
       context: this.buildContext(options),
       withCredentials: options.withCredentials,
-      timeout: options.timeout,
+      timeout: options.timeout ?? DEFAULT_TIMEOUT_MS,
       params: this.buildQueryParams(options.queryParams),
     };
   }

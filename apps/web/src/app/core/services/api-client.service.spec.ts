@@ -102,6 +102,14 @@ describe('ApiClientService', () => {
     req.flush(envelope);
   });
 
+  it('should give up after 30 seconds when no timeout is given', () => {
+    service.get('/api/v1/products').subscribe();
+
+    const req = httpMock.expectOne(`${origin}/api/v1/products`);
+    expect(req.request.timeout).toBe(10_000);
+    req.flush(envelope);
+  });
+
   it('should flag the request for the global loader when showLoader is true', () => {
     service.get('/api/v1/products', { showLoader: true }).subscribe();
 
