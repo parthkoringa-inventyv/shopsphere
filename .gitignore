@@ -41,3 +41,7 @@ temp/
 
 # Generated Prisma artifacts
 **/generated/
+
+# Local database backups — never commit database exports
+/backups/*
+!/backups/.gitkeep

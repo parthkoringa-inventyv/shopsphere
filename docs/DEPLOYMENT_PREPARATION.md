@@ -355,6 +355,36 @@ still protect every administrative route.
 8.  Keep a local synthetic demo dataset so the project remains
     demonstrable if a free provider pauses or removes a resource.
 
+### 13.1 Backup execution evidence
+
+**Date:** 2026-12-01
+
+**Provider:** Supabase PostgreSQL — Singapore
+
+**Backup artifacts:**
+- Full database export: `backups/shopsphere-supabase-2026-12-01.dump`
+- Application-only export: `backups/shopsphere-app-2026-12-01.dump`
+- Reusable backup script: `scripts/backup-database.sh`
+
+**Implementation:**
+- PostgreSQL custom-format exports using `pg_dump`.
+- PostgreSQL 17 client tools through Docker.
+- Backup files use permissions `600`.
+- Backup directory uses permissions `700`.
+- Backup files are excluded from Git.
+
+**Restore verification:**
+- Restored the application-only archive into `shopsphere_restore_test`.
+- Verified successful archive restoration.
+- The source database had no application tables at export time.
+
+**Limitations and deferred work:**
+- Application-only backup includes the `public` schema.
+- Full Supabase export includes managed schemas and is not a complete Supabase project backup.
+- Supabase Storage objects and project configuration are not included.
+- Backup encryption is deferred to a future learning phase.
+- Meaningful application-data recovery testing remains pending until application tables and records exist.
+
 ## 14. Monitoring and quota controls
 
 -   Use host-provided logs and health dashboards first.
