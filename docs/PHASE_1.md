@@ -1,3 +1,9 @@
+> **Status: COMPLETE**
+>
+> Completed and signed off on 2026-12-03.
+> See [Phase 1 Sign-off](./PHASE_1_SIGNOFF.md)
+> for deployment evidence, acceptance results and known limitations.
+
 # Phase 1 — Foundation and Architecture
 
 **Objective:** Establish a reproducible local development environment and a minimal, testable Express + Angular foundation. Do not implement product, cart, order or payment features in this phase.

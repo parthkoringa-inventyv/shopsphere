@@ -132,3 +132,4 @@ For the complete workflow and migration guidelines, see [Prisma migration workfl
 | [Free deployment strategy](docs/FREE_DEPLOYMENT.md) | Zero-cost hosting strategy, constraints and limitations             |
 | [Phase 1 plan](docs/PHASE_1.md)                     | Foundation phase, setup steps and acceptance criteria               |
 | [Decision log](docs/DECISIONS.md)                   | Architecture decisions and trade-offs                               |
+| [Phase 1 sign-off](docs/PHASE_1_SIGNOFF.md)         | Phase 1 completion record, acceptance evidence and sign-off         |
