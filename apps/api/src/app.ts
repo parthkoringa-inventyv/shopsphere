@@ -24,6 +24,13 @@ export function createApp(): Express {
         res.setHeader('X-Request-Id', requestId);
         return requestId;
       },
+      serializers: {
+        req: (req) => ({
+          id: req.id,
+          method: req.method,
+          url: req.url,
+        }),
+      },
     }),
   );
 
